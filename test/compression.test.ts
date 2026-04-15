@@ -21,44 +21,53 @@ describe('Compression', () => {
     it('should not compact if <= 3 tool results', () => {
       const messages: Message[] = [
         {
-          role: 'user',
+          role: 'toolResult',
           content: [
-            { type: 'tool_result', content: 'short' },
-            { type: 'tool_result', content: 'short' },
+            { type: 'text', text: 'short' },
+            { type: 'text', text: 'short' },
           ],
+          toolCallId: 'test',
+          toolName: 'test',
+          timestamp: Date.now(),
+          isError: false,
         },
       ]
       microcompact(messages)
       expect(
-        (messages[0].content as Array<{ content: string }>).every(
-          (part) => part.content === 'short',
+        (messages[0].content as Array<{ text: string }>).every(
+          (part) => part.text === 'short',
         ),
       ).toBe(true)
     })
 
     it('should compact older tool results', () => {
       const longContent = 'a'.repeat(150)
+      const shortContent = 'short'
       const messages: Message[] = [
         {
-          role: 'user',
+          role: 'toolResult',
           content: [
-            { type: 'tool_result', content: longContent }, // 会被清除
-            { type: 'tool_result', content: longContent }, // 会被清除
-            { type: 'tool_result', content: 'short' }, // 保留
-            { type: 'tool_result', content: longContent }, // 最新的3个之一，保留
-            { type: 'tool_result', content: longContent }, // 最新的3个之一，保留
-            { type: 'tool_result', content: longContent }, // 最新的3个之一，保留
+            { type: 'text', text: longContent }, // 会被清除
+            { type: 'text', text: longContent }, // 会被清除
+            { type: 'text', text: shortContent }, // 保留
+            { type: 'text', text: longContent }, // 最新的3个之一，保留
+            { type: 'text', text: longContent }, // 最新的3个之一，保留
+            { type: 'text', text: longContent }, // 最新的3个之一，保留
           ],
+          toolCallId: 'test',
+          toolName: 'test',
+          timestamp: Date.now(),
+          isError: false,
         },
       ]
       microcompact(messages)
-      const contents = messages[0].content as Array<{ content: string }>
-      expect(contents[0].content).toBe('[cleared]')
-      expect(contents[1].content).toBe('[cleared]')
-      expect(contents[2].content).toBe('short')
-      expect(contents[3].content).toBe(longContent)
-      expect(contents[4].content).toBe(longContent)
-      expect(contents[5].content).toBe(longContent)
+      const contents = messages[0].content as Array<{ text: string }>
+      expect(contents[0].text).toBe('[cleared]')
+      expect(contents[1].text).toBe('[cleared]')
+      expect(contents[2].text).toBe(shortContent)
+      expect(contents[3].text).toBe(longContent)
+      expect(contents[4].text).toBe(longContent)
+      expect(contents[5].text).toBe(longContent)
     })
   })
 })
