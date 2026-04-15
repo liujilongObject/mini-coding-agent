@@ -1,0 +1,46 @@
+{
+  "name": "mini-coding-agent",
+  "version": "0.0.1",
+  "description": "A minimalist coding agent implemented in TypeScript, providing insights into the core architecture and implementation logic of a general coding agent.",
+  "type": "module",
+  "private": "true",
+  "bin": {
+    "mini-coding-agent": "./dist/index.js"
+  },
+  "scripts": {
+    "test": "vitest --run",
+    "dev": "tsx src/index.ts",
+    "build": "tsdown",
+    "start": "pnpm run build && node dist/index.js",
+    "fmt": "oxfmt ./src",
+    "fmt:check": "oxfmt ./src --check"
+  },
+  "files": [
+    "dist",
+    "commands"
+  ],
+  "keywords": [
+    "Coding Agent",
+    "AI agent"
+  ],
+  "author": "liu4426350@qq.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liujilongObject/mini-coding-agent.git"
+  },
+  "license": "ISC",
+  "packageManager": "pnpm@10.10.0",
+  "dependencies": {
+    "@mariozechner/pi-ai": "^0.67.1",
+    "dotenv": "^17.3.1",
+    "execa": "^9.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "oxfmt": "^0.44.0",
+    "tsdown": "^0.21.7",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.2"
+  }
+}

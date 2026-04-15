@@ -1,0 +1,17 @@
+dist
+node_modules
+
+.claude
+
+# Agent 运行中创建的相关文件
+.tasks
+.team
+.transcripts
+
+*.py
+
+.env
+
+examples
+
+.vscode
